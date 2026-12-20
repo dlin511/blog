@@ -20,11 +20,16 @@ const isActive = target === pathname || (target !== '/' && target === '/' + (sub
 </a>
 <style>
 	a {
-		display: inline-block;
+		color: var(--muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+	a:hover {
+		color: var(--ink);
 		text-decoration: none;
 	}
 	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
+		color: var(--ink);
+		font-weight: 600;
 	}
 </style>

@@ -1,0 +1,72 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE, withBase } from '../consts';
+import { getCollection } from 'astro:content';
+
+const recentPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.intro {
+				margin-bottom: 2.5rem;
+			}
+			.post-list {
+				list-style: none;
+				padding: 0;
+				margin: 1rem 0 1.5rem 0;
+			}
+			.post-list li {
+				margin-bottom: 1.25rem;
+			}
+			.post-list a {
+				text-decoration: none;
+				font-weight: 700;
+			}
+			.post-meta {
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				margin: 0.15rem 0;
+			}
+			.post-desc {
+				margin: 0;
+				color: rgb(var(--gray-dark));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<h1>Engineering Notes</h1>
+				<p>{SITE_DESCRIPTION}</p>
+			</section>
+			<section>
+				<h2>Recent Posts</h2>
+				<ul class="post-list">
+					{recentPosts.map((post) => (
+						<li>
+							<a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
+							<div class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+							</div>
+							<p class="post-desc">{post.data.description}</p>
+						</li>
+					))}
+				</ul>
+				<p>
+					<a href={withBase('/blog')}>Browse all posts &rarr;</a>
+				</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

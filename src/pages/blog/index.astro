@@ -56,28 +56,35 @@ const posts = (await getCollection('blog')).sort(
 				font-size: 0.95rem;
 				line-height: 1.55;
 			}
+			.empty {
+				color: var(--muted);
+			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<h1>Posts</h1>
-			<ul class="post-list">
-				{posts.map((post) => (
-					<li>
-						<a class="post-title" href={withBase(`/blog/${post.id}/`)}>
-							{post.data.heroImage && (
-								<Image class="hero" width={680} height={340} src={post.data.heroImage} alt="" />
-							)}
-							{post.data.title}
-						</a>
-						<div class="post-meta">
-							<FormattedDate date={post.data.pubDate} />
-						</div>
-						<p class="post-desc">{post.data.description}</p>
-					</li>
-				))}
-			</ul>
+			{posts.length === 0 ? (
+				<p class="empty">No posts yet.</p>
+			) : (
+				<ul class="post-list">
+					{posts.map((post) => (
+						<li>
+							<a class="post-title" href={withBase(`/blog/${post.id}/`)}>
+								{post.data.heroImage && (
+									<Image class="hero" width={680} height={340} src={post.data.heroImage} alt="" />
+								)}
+								{post.data.title}
+							</a>
+							<div class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+							</div>
+							<p class="post-desc">{post.data.description}</p>
+						</li>
+					))}
+				</ul>
+			)}
 		</main>
 		<Footer />
 	</body>

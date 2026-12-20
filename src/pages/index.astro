@@ -56,23 +56,30 @@ const recentPosts = posts.slice(0, 10);
 				margin-top: 2rem;
 				font-size: 0.9375rem;
 			}
+			.empty {
+				color: var(--muted);
+			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<p class="intro">{SITE_DESCRIPTION}</p>
-			<ul class="post-list">
-				{recentPosts.map((post) => (
-					<li>
-						<a class="post-title" href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
-						<div class="post-meta">
-							<FormattedDate date={post.data.pubDate} />
-						</div>
-						<p class="post-desc">{post.data.description}</p>
-					</li>
-				))}
-			</ul>
+			{recentPosts.length === 0 ? (
+				<p class="empty">No posts yet.</p>
+			) : (
+				<ul class="post-list">
+					{recentPosts.map((post) => (
+						<li>
+							<a class="post-title" href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
+							<div class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+							</div>
+							<p class="post-desc">{post.data.description}</p>
+						</li>
+					))}
+				</ul>
+			)}
 			{posts.length > 10 && (
 				<p class="all-posts">
 					<a href={withBase('/blog')}>All posts &rarr;</a>
